@@ -1,0 +1,524 @@
+# Markdown Towel
+
+<p align="center"><img src="assets/markdown-towel-badge.svg" alt="Markdown Towel badge: an astronaut with a towel reading a Markdown book" width="280"></p>
+
+<p align="center">
+  <img src="assets/badges/version.svg" alt="Version">
+  <a href="https://github.com/doitwrong/AAOL"><img src="assets/badges/license.svg" alt="License AAOL"></a>
+  <img src="assets/badges/size.svg" alt="Size of the single file">
+  <img src="assets/badges/offline.svg" alt="No internet needed">
+  <img src="assets/badges/browsers.svg" alt="Browsers: Chrome and Edge">
+</p>
+
+*Always know where your Markdown is.*
+
+Markdown Towel is a Markdown reader that runs in your browser from one HTML file. It reads a folder of `.md` files on your computer, shows them in a clean layout, and never changes them.
+
+It is for people who read and review documentation folders, MkDocs sites and notes. While you read, you can add bookmarks, notes and checkboxes. They are saved apart from your files.
+
+**Version**: 0.35.0
+
+## Getting started
+
+1. Download `index.html`. It is the whole app: libraries and fonts are inside.
+2. Open it by double click in Chrome or Edge. No installation, no server and no internet connection are needed.
+3. Click "Open folder" (or drop a folder on the window) and choose a folder with your Markdown files. Next time, the last folder reopens by itself.
+
+### Download
+
+- **One file**: `index.html` of this repository is the whole app, libraries and fonts inside. Download it and open it by double click in Chrome or Edge. The file alone is the app: copy it anywhere.
+- **Releases**: [Releases](https://github.com/doitallwrong/markdown-towel/releases) have the same file as `markdown-towel-<version>.html` (about 5.8 MB), and `markdown-towel-<version>-no-mermaid.html` (about 3.6 MB, smaller, diagrams shown as text).
+
+This repository holds only the published version: each new version replaces the previous one, so the history has one commit. The [Releases](https://github.com/doitallwrong/markdown-towel/releases) keep the files and the notes of the last two versions.
+
+## Features
+
+Each group below says what it is for, lists the features in a table, and puts the longer details in blocks you can open.
+
+### Reading
+
+What a document looks like, and what the viewer adds to it.
+
+| Feature | What it does | How |
+|---|---|---|
+| Markdown | Headings, tables, lists, images, links, footnotes and GitHub alerts | `[^1]`, `> [!NOTE]` |
+| MkDocs attributes | `{ #id .class }` after a heading, link or image is not shown; the heading takes the id | Write it after the heading |
+| Math (KaTeX) | Formulas; only clear ones (prices like 5$ and 10$ stay text) | `$...$` and `$$...$$` |
+| Syntax highlighting | Colors code, with a copy button (highlight.js) | Copy button on the block |
+| Mermaid diagrams | Drawn from `mermaid` code blocks, colored by the theme | See "Mermaid diagrams" below |
+| Front matter card | The leading `---` block is shown as a card with the title, status, dates and keys | See "Front matter card" below |
+| Date colors | ISO dates are colored by age (RAL traffic signal colors) | Hover a date for a "time ago" tooltip |
+| Version numbers | Highlighted only when clearly a version | `v1.2.3`, "version 1.2.3", `pkg@1.2.3`, `1.2.3-beta` |
+| Glossary hints | A definition hint on the first use of each term | A `glossary.yml` in the folder (see "Glossary hints") |
+| Link preview | A small summary of the page a link leads to | Hover or focus a link to another page |
+| Path links | A file path in the text opens that file or folder | Click, or `Enter`; see "Link preview and path links" below |
+| Code and text files | Line numbers (not copied, not searched) and an HTML preview in a sandboxed frame | `file.js#L12` links; "Show all files" |
+| Image viewer | Click to zoom or fit, "open original", previous / next image, SVG at full width | Click an image |
+| Image labels | Internet images (blocked by the policy) and missing images become a grey label with the name | Automatic |
+| Local images | Relative paths, spaces (`%20`) and lazy loading; no request before the path is resolved | Automatic |
+| Wide tables | An "Enlarge" button opens a table full window, header fixed, scrolling both ways | Button next to the table, or `Ctrl+K` "Enlarge table" |
+| Page index | Color-coded levels, current section highlighted, filter box, H1-H6 buttons | "Contents" view of the right column above 1400 px, else the TOC tab |
+| Sticky heading | The current H1 > H2 > H3 trail stays above the text | Automatic |
+| Heading buttons | Bookmark, copy section as Markdown, copy link | Buttons next to a heading |
+| Progress bar | Shows the reading percentage | Click to jump |
+| Minimap | A miniature of the document with a viewport box; a light canvas version for very long documents | Right column, "Map" view |
+| Right column | A switch "Map" / "Contents" above the minimap; "Contents" is the page index (it moves there from the left TOC tab above 1400 px); the choice is saved | The arrow closes the whole column |
+| Split view | Source on the left, document on the right, synchronized scroll | Toolbar button |
+| Presentation mode | Full screen slides split by `---` lines (or by h2 headings) | Toolbar button |
+
+<details>
+<summary>Mermaid diagrams</summary>
+
+- **Loading**: the library is loaded on first use. A diagram is drawn when it comes near the screen, so a long page opens at once. The others are drawn one at a time as you scroll. A diagram already drawn is reused when the page is opened again.
+- **Print and export**: Print, Export HTML and the presentation draw all diagrams first. The browser's own print menu does not: use `Ctrl+P` of the app.
+- **Colors**: diagrams are colored by the theme. A theme switch recolors them with no redraw. Only a diagram that sets its own `themeVariables` is drawn again. A diagram that chooses a `theme` is shown as its author made it.
+- **Copy and export**: a "Copy MD" button, and export as SVG, PNG, WebP or JPG with the colors on screen.
+- **Enlarge**: the "Enlarge" button (or a double click) opens the diagram full window. Zoom with the wheel, a pinch, or `+` `-` `0` `1`, and pan by dragging. The keys are in "Keyboard shortcuts".
+
+</details>
+
+<details>
+<summary>Front matter card</summary>
+
+- The leading `---` block is removed from the text and shown as a card.
+- The card shows the title, a status pill (draft, review, approved, retired), the description, the dates with their age color, the "Last modified" date of the file, and the other keys.
+- A retired page has a notice with a link to the page that replaces it (`replaced_by`).
+- A project can choose which key is the status and which is the review date: see "viewer.yml (settings written by the project)".
+
+</details>
+
+<details>
+<summary>Link preview and path links</summary>
+
+- **Link preview**: hover a link to another Markdown page of the folder (after a short pause), or reach it with the keyboard. A small summary shows the title, the description, and the status and date with its age color, like the tooltips of MkDocs Material. `Esc` closes it.
+- **Path links**: a file path written in a page as text or inline code opens that file or folder with a click or `Enter`, when it exists in the opened folder. Examples: `scripts/tool.py`, `../guide/x.md`, `docs/ai/`.
+- A path link has a dotted underline. A bare file name is linked only inside code, and only when it is unique. `Ctrl`+click opens a permanent tab.
+
+</details>
+
+### Finding your way in a folder
+
+Open a folder, move around it, and find the page you want.
+
+#### Opening a folder
+
+| Feature | What it does | How |
+|---|---|---|
+| Open folder | Reads a folder of Markdown files (File System Access API: Chrome, Edge) | "Open folder" button, drag and drop of a folder, or the "Open folder" quick-open command |
+| Start page | Shows an "Open folder" button on first run; the last folder reopens by itself | Automatic |
+| Reconnect banner | Asks for access again when the browser has dropped the permission | One click on the banner |
+| Reading over HTTP | When the app is served by a web server, files are read with `fetch` instead of folder handles | Serve the app and the folder |
+| "Back to" notice | After opening another folder, one click returns to the previous one for 12 seconds | Click the notice |
+
+#### The file tree
+
+| Feature | What it does | How |
+|---|---|---|
+| Colored tree | Folders are colored by depth; only folders with Markdown files are shown; `.git`, `node_modules`, `.svn`, `.hg`, `__pycache__` and `.mdviewer` are skipped | Automatic |
+| Lazy tree | The rows of a closed folder are built when it is first opened, so a redraw stays fast with thousands of files | Automatic |
+| Name filter | Fuzzy filter of file names | "Search files..." box above the tree |
+| Sorting | By name or by date, ascending or descending | Tree toolbar |
+| Expand / collapse all | Opens or closes every folder | First button of the tree bar |
+| Show all files | Also lists JSON, HTML, CSS, images and code files (off by default) | Tree toolbar |
+| Hidden files | Shows names that start with a dot | Tree toolbar toggle |
+| Hover details | Modified date (colored by age) and size | Hover a file row |
+| Per-file badges | Number of bookmarks, notes and checked boxes on the file row | Automatic |
+| Copy path / view source | Copy the file path, or see its source | Buttons on the file row |
+| Refresh | Scans the folder again; a silent scan also runs every minute | Refresh button |
+| Keyboard | Move in the tree and jump to a name | Arrows, `Home`, `End`, `Enter`, letters |
+| Hide retired pages | Hides pages whose status says they are retired | Tree toolbar switch; see "Hide retired pages" below |
+
+<details>
+<summary>Hide retired pages</summary>
+
+- A switch in the tree toolbar, or `Ctrl+K` then `>` "Hide retired pages". It is off by default.
+- A page is retired when its front matter `status` is `deprecated`, `superseded`, `archived`, `obsolete` or `retired`.
+- Retired pages leave the tree, the site menu, the search, quick open, the folder overview and the property index.
+- A line "N retired pages hidden" with a "Show" button says how many are hidden.
+- The open page stays open.
+- The page heads are read only while the switch is on.
+- The choice is remembered per workspace, in this browser only.
+
+</details>
+
+#### Tabs and navigation
+
+| Feature | What it does | How |
+|---|---|---|
+| File tabs | VS Code style (preview, permanent, pinned), up to 10 | Drag to reorder |
+| Tab overflow menu | Wheel scroll, a counter, "Close others", "Close all" | Tab bar |
+| Pinned and recent files | A pin icon list, and a clock-icon dropdown with the last 10 opened files, last updated | Pin icon, clock icon |
+| Navigation history | Back and forward, up to 20 entries | `Alt+Left` / `Alt+Right` |
+| Breadcrumb | The file path with clickable folders, a file type badge and the version found in the text | Click a folder |
+| File details | Lines, words, headings, links, images, tables, diagrams, checkboxes, image sizes and one reading time | Automatic |
+| Quick open | Files by name, `#` headings of the open document, `>` commands (print, export, themes, panels, views, settings; some only when they apply) | `Ctrl+K` |
+| Heading links | Copies a Markdown link to any heading; an address with `?file=path#heading` opens there; the address always names the open file | Link button on a heading |
+| Anchor links | A link to an anchor inside the document scrolls to the heading | Click the link |
+| Folder titles and edit link | A folder shows the title of its `index.md` / `README.md`; "Edit online" opens the edit page of the file when `viewer.yml` or `mkdocs.yml` gives an address | More menu, or `Ctrl+K` |
+
+#### Folder overview, property index and site menu
+
+| Feature | What it does | How |
+|---|---|---|
+| Folder overview | A generated index of a folder, in a tab | Small button on a folder row, `Shift+Enter`, or `Ctrl+K` `>` "Folder overview" |
+| Property index | A table of the pages of a folder by the keys of their front matter | "Property view" button in an overview, or `Ctrl+K` `>` "Property index" |
+| Site menu | Shows the `nav` of a `mkdocs.yml` as the tree | Switch above the tree, when the folder has a `mkdocs.yml` |
+
+<details>
+<summary>Folder overview</summary>
+
+- A small button on every folder row (or `Shift+Enter`, or `Ctrl+K` `>` "Folder overview") opens a generated index of the folder in a tab.
+- The page shows a breadcrumb, the subfolders, and every page with its title, description, status, date (colored by age) and the number of notes and bookmarks.
+- The title and the description come from the front matter, or from the page itself.
+- A `README.md` or `index.md` of the folder is shown as its page.
+
+</details>
+
+<details>
+<summary>Property index</summary>
+
+- It is like the tags page of MkDocs Material, but for any front matter key.
+- Open it with the "Property view" button in the header of a folder overview (that folder), or with `Ctrl+K` `>` "Property index" (the whole folder).
+- Columns: the most frequent keys (lists like `tags: [a, b]` or `- a` lines are read), title, folder and date (colored by age). Column widths are fixed.
+- Active notes and bookmarks show as small badges after the title.
+- Headers are sortable. Filter chips work as OR inside a key and AND across keys, with "(none)" for pages without the key.
+- "Group by" accepts any key. The search box ignores accents.
+- Columns, group and sort are remembered per folder, in this browser only.
+
+</details>
+
+<details>
+<summary>Site menu (mkdocs.yml)</summary>
+
+- With a `mkdocs.yml` at the root of the folder, a switch above the tree shows either the folders or the site menu.
+- The site menu is the `nav` with its titles and sections.
+- Pages that are not in `nav` are in a closed group "Not in the menu".
+- Pages left out by `exclude_docs` are dimmed in the folders view.
+- Missing files and external links are marked.
+- The choice is remembered per workspace, in this browser.
+
+</details>
+
+### Search
+
+Find a word in the open file, or in every file of the folder.
+
+| Feature | What it does | How |
+|---|---|---|
+| In-file search | Highlights, an X/Y counter, previous / next; also in code files | `Ctrl+F` |
+| Global search | Results by file with previews; several words in the same paragraph, quotes for a phrase, accents and simple plurals ignored; code files too when "Show all files" is on (up to 2 MB) | `Ctrl+Shift+F` |
+| Partial results | When no paragraph has every word, the best ones come first and the missing words are shown | Automatic |
+| Did you mean | Suggests a fix for a typing mistake | Automatic |
+| Word completion | Completes the word you type | `Right` at the end of the text |
+| Recent searches | The last 10, this browser only | Search box |
+| Section title | The section title is shown next to each result | Automatic |
+| Heading filter | Filters the page index (no case, no accents); sections follow the reading; keyboard tree, h1-h6, bookmark and note marks, reading progress | Filter box of the page index (right column above 1400 px, TOC tab below) |
+
+### Notes and bookmarks
+
+Mark what matters while you read. Your files are never changed: notes are saved apart (see "Your data").
+
+| Feature | What it does | How |
+|---|---|---|
+| Bookmarks | On headings, grouped by file, with a short note and 6 colors (slate, coral, amber, rose, lavender, sky) | Bookmark button on a heading |
+| Text notes | Select text and add a note with one of 10 RAL colors, a quick phrase or free text; the text is highlighted and the block gets an icon | Select text, then "Add note" |
+| Image notes | A note on an image | Image viewer |
+| Presets and custom colors | Up to 20 quick phrases and 10 custom colors for notes | Gear of the Notes panel |
+| Interactive checkboxes | `- [ ]` lists and tables with boxes, with saved state and a "Checkbox" tab per section; fast on documents with thousands of boxes | Click a box |
+| Undo | After deleting notes or bookmarks, "Undo" for 12 seconds | Click "Undo" |
+| Clipboard history | The last 50 copies; combine with a separator, copy all, export as `.txt` or `.md` | `Ctrl+Shift+H` |
+| Copy selection | A bar to copy selected text | Select text |
+
+### Export and print
+
+Take a document, or your notes, out of the app.
+
+| Feature | What it does | How |
+|---|---|---|
+| Print / Save as PDF | Only the open document, always on white paper | `Ctrl+P` |
+| Export HTML | The open document as one self-contained `.html` file (images, diagrams and formulas inside, light theme, no script) | More menu |
+| Include my notes | Adds your notes and bookmarks to the print and to the HTML export (off by default, remembered) | More menu choice |
+| Export notes | Copies the notes of the open file to the clipboard as Markdown | Notes panel |
+| Consolidated export | Bookmarks, notes and checkboxes as one `.md`, or as `.json` for scripts (see "Notes as JSON (for scripts)") | Workspace menu "Export notes...", format choice in the dialog; or `>` "Export notes (JSON)" |
+| Workspace export / import | A `.json` with bookmarks, notes, checkboxes, pins, pinned tabs, colors and preferences; import keeps the newer item, "Overwrite" replaces | Workspace menu |
+| Export all folders | A backup to keep; the app does not import it | Saved data panel |
+
+### Your data
+
+Your notes live in `.mdviewer/` inside the folder, never in your Markdown files.
+
+| Feature | What it does | How |
+|---|---|---|
+| Saved in the folder | With write permission, annotations are saved in `.mdviewer/data.json` inside the opened folder (and in the browser) | Automatic |
+| Workspaces | One per folder, with separate data | Workspace menu: save, rename (double click), switch, link, unlink, archive, delete |
+| Moved or renamed files | Notes, bookmarks, checkboxes and pins follow the file (notice, dialog, link, undo; never automatic) | Notice, then dialog |
+| Storage Inspector | Shows what is saved, and lets you clean or restore it | "Saved data", More menu |
+| Live updates | The open document is redrawn when its file changes on disk | Automatic |
+| Works offline | No internet needed: libraries and fonts are inside the file; a strict Content Security Policy allows no external site; the text is cleaned with DOMPurify | The release files hold everything in one HTML file to give to other people |
+
+<details>
+<summary>How your data is kept safe</summary>
+
+- With write permission, annotations are saved in `.mdviewer/data.json` inside the opened folder (and in the browser).
+- The Saved-data panel nudges you to enable file saving when data lives only in the browser.
+- Changes made in other tabs or on other ports are merged, not overwritten.
+- An unreadable `data.json` is copied aside before anything is written.
+- The last 5 copies are kept in `.mdviewer/backups/`. Restore one from the Storage Inspector.
+- Changes not yet written are kept and merged at the next opening.
+- A message tells you when the browser storage is full.
+- Ids and colors read from saved data or an import are checked.
+
+</details>
+
+<details>
+<summary>Storage Inspector ("Saved data", More menu)</summary>
+
+- A usage meter, and 9 categories with a per-file breakdown.
+- Orphan detection, delete by key or by category, and "Clean orphans" (it offers to relink first).
+- IndexedDB handles.
+- A backend indicator ("Storage: File" or "Storage: localStorage"), Export / Import, and previous copies with "Restore".
+
+</details>
+
+<details>
+<summary>Live updates</summary>
+
+- The open document is redrawn when its file changes on disk, keeping the scroll position.
+- New, removed and renamed files appear in the tree at once. A deleted open file closes at the second scan without it.
+- Change detection uses the best method available: `FileSystemObserver` (Chrome 129+), SSE, polling of the open file (3 s), or HTTP HEAD polling (when served by a web server).
+
+</details>
+
+### Look and accessibility
+
+Make the reading comfortable.
+
+| Feature | What it does | How |
+|---|---|---|
+| Dark / light theme | Follows the system at first; WCAG contrast for small text | Theme button |
+| Reading themes | Light and dark variants of the page colors | Menu next to the theme button, or `Ctrl+K` "Theme: ..."; see "Reading themes" below |
+| Reading settings | Text width, line spacing, Sans / Serif, line breaks (Standard like GitHub and MkDocs, or "as written") | Format size button |
+| Focus mode | Shows only the document | `Alt+Z` |
+| Font size | 4 sizes (XS/S/M/L) | `Ctrl+=` / `Ctrl+-` |
+| Languages | Italian and English, the whole interface including tooltips | More menu > language |
+| Accessibility | ARIA roles and labels, focus kept inside dialogs, screen reader announcements, custom dialogs instead of `alert` / `confirm` | Automatic |
+| Menus | They close by themselves | `Esc`, click outside, mouse leave |
+| Narrow layout | Below 768 px: a menu button, a sidebar panel, swipe to change file | Automatic |
+| Panels | Collapsible sidebar and minimap, resizable sidebar, back-to-top button | Drag the sidebar edge |
+| Loading guard | A progress bar with a RAL gradient, a skeleton animation and a "Stop" button while a folder loads | Automatic |
+
+<details>
+<summary>Reading themes</summary>
+
+- A menu next to the light/dark button (and the `Ctrl+K` command "Theme: ...") lists the themes grouped by base.
+- Light: Standard, Paper, Silk, Pearl, Ink. Dark: Standard, Night.
+- Standard is the plain light or dark theme, and what a new page starts with.
+- Print and Export HTML stay on the standard light theme.
+
+</details>
+
+## Keyboard shortcuts
+
+### Global
+
+| Shortcut | Action |
+|---|---|
+| `Ctrl+K` | Quick open: files, `#` headings, `>` commands |
+| `Ctrl+F` | Search in the open file |
+| `Ctrl+Shift+F` | Search in all files |
+| `Esc` | Close one level at a time: reading popover, search or dialog, focus mode, menus, presentation, clipboard panel |
+| `Alt+Left` / `Alt+Right` | Back / forward |
+| `Alt+PageDown` / `Alt+PageUp` | Next / previous file tab (`Ctrl+Tab` where the browser allows) |
+| `Ctrl+\` | Pin / unpin the active tab |
+| `Ctrl+=` or `Ctrl++` / `Ctrl+-` | Larger / smaller text |
+| `Ctrl+P` | Print / Save as PDF of the open document |
+| `Alt+Z` | Focus mode |
+| `Ctrl+Shift+H` | Clipboard history |
+| `Tab` | Stays inside an open dialog |
+
+### File tree
+
+| Shortcut | Action |
+|---|---|
+| Arrows, `Home`, `End`, `Enter`, letters | Move in the tree, open a folder or file, jump to a name |
+| `Shift+Enter` on a folder | Folder overview (`Ctrl+Shift+Enter`: permanent tab) |
+| `Left` / `Right` | Folders / Site menu switch (with a `mkdocs.yml`) |
+
+### Page index
+
+| Shortcut | Action |
+|---|---|
+| `Up` / `Down`, `Home`, `End`, `Enter`, `Right`, `Left` | Contents: move, go to the heading, open / close a section |
+
+### Quick open
+
+| Shortcut | Action |
+|---|---|
+| `Up`, `Down`, `PageUp`, `PageDown`, `Enter`, `Ctrl+Enter` | Choose, open, open in a permanent tab |
+
+### Search
+
+| Shortcut | Action |
+|---|---|
+| `Enter` / `Shift+Enter` | Next / previous match (search box) |
+| `Up` / `Down` / `Enter` | Choose and open a result (search in all files) |
+| `Right` at the end of the text | Take the first word completion (search in all files) |
+
+### Image viewer
+
+| Shortcut | Action |
+|---|---|
+| `Left` / `Right` | Previous / next image |
+
+### Diagram viewer
+
+| Shortcut | Action |
+|---|---|
+| Double click on a diagram | Open the diagram full window |
+| `+`, `-`, `0`, `1`, arrows, wheel | Full-window diagram: zoom, fit, 100%, pan (`Esc` closes) |
+
+### Presentation
+
+| Shortcut | Action |
+|---|---|
+| `Right`, `Space`, `Enter` / `Left` / `Esc` | Next / previous / exit |
+
+## Reference
+
+For people who write the folders the viewer reads, and for programs that start it.
+
+### Launching from another program (address parameters)
+
+`index.html?workspace=<workspace>&file=<path>#<heading>`
+
+- `workspace`: the registry key, or the folder name, the display name or the `id` of `.mdviewer/config.json` of a linked workspace (case does not matter; it must match exactly one workspace). No match, or several (two folders with the same name): the last used workspace opens, `file` and the heading are kept, and a notice says so. With no linked workspace (or one whose folder was never saved) nothing can open: the notice says "Workspace X not found and no folder to open: choose a folder".
+- `file`: path inside the folder, `#heading`: slug of the heading or its `{#id}`. A file that is not there: a notice "File not found".
+- Launch the browser directly with the address (`chrome.exe "<address>"`): on Windows `start` and Python's `webbrowser` lose `?` and `#` of a `file://` address.
+- This address contract (`workspace`, `file`, `#heading`) is stable: future versions keep it working. A change would be listed in `CHANGELOG.md` under a version with a higher major or minor number, and the old form would still be accepted next to the new one.
+- Release files: every [GitHub release](https://github.com/doitallwrong/markdown-towel/releases) has two files with fixed names, `markdown-towel-<version>.html` and `markdown-towel-<version>-no-mermaid.html`. Example: `gh release download v0.35.0 --repo doitallwrong/markdown-towel --pattern "markdown-towel-0.35.0.html"`. A program can keep a hash (`sha256sum`) of the file it tested.
+- Reading the version without opening the page: from 0.35.0 the `<head>` has `<meta name="markdown-towel-version" content="X.Y.Z">` (from the release after 0.29.2 up to 0.34.x its name was `markdown-viewer-version`). Example: `grep -o 'markdown-towel-version" content="[^"]*"' markdown-towel-<version>.html`. In older files: `grep -o "VERSION: '[^']*'"`. Inside the page it is `APP_CONFIG.VERSION`.
+
+### Glossary hints
+
+A `glossary.yml` in the opened folder shows a definition on the first use of each term in the page you read: a dotted underline, and a small popover on mouse hover or keyboard focus (`Esc` closes it). Nothing to switch on: the file is found when the folder opens (and read again when it changes).
+
+```yaml
+terms:
+  - term: ADR
+    definition: Architecture decision record. A page that keeps one decision, in at most 40 words.
+    aliases: [architecture decision record]   # optional: other names of the same thing
+    page: guide/adr.md#how-to                 # optional: relative to the folder of the glossary file
+```
+
+- **Which file**: with a `mkdocs.yml` at the root, `<docs_dir>/glossary.yml` (default `docs/glossary.yml`); without one, `docs/glossary.yml`, then `glossary.yml` at the root.
+- **Matching**: the term and each alias are matched exactly as written, plus the same with a capital first letter (`artifact` also matches `Artifact`). Whole words only (`ADR-x`, `xADR` do not match), the longest name first, any white space between the words of a name. Only the first use of each entry on a page is marked.
+- **No plural rule**: a trailing `s` is NOT matched (`artifacts` is not marked when only `artifact` is in the glossary). Write the other forms (plurals, Italian or irregular ones) as `aliases`.
+- **Not marked**: headings, links, code, formulas, diagrams, the front matter card, buttons. A term split by other markup (a word in bold in the middle of it) is not found.
+- **`page`** opens the page like a link inside the folder (with its `#anchor`) from the "Open page" link of the popover or with `Enter` on the focused term; a scheme (`https:`), `//`, a leading `/` or `..` out of the folder is ignored.
+- Export HTML, print, slides and the minimap show plain text: the hints stay in the app.
+
+### viewer.yml (settings written by the project)
+
+A project can tell the viewer how to show its folder in `.mdviewer/viewer.yml`, a YAML file it keeps in its own repository. The viewer only READS this file, it never writes or changes it (the `.gitignore` the viewer writes in `.mdviewer/` lists only `data.json`, `backups/` and `local.json`, so `viewer.yml` can be committed). Every key is optional.
+
+```yaml
+version: 1
+folders:                        # titles and descriptions of folders, from a registry the project already has
+  from: docs/categories.yml
+  base: docs
+  list: categories
+dates:
+  reviewed: last_reviewed
+  interval_by: type
+  interval_months: {runbook: 6, howto: 12, adr: never}
+status:
+  key: status
+  retired: [deprecated, superseded]
+edit_url: https://github.com/org/repo/edit/main/docs/{path}
+properties:
+  columns: [type, status, owner]
+```
+
+- **`version`**: the format version, `1` (default). A higher number shows a notice; the keys this viewer knows are still read.
+- **`folders`**: a registry of folder titles and descriptions. `from` (required): a YAML file in the opened folder (relative path: no scheme, no leading `/`, no `..`). `list`: the key of the list in that file (default: the file itself is the list). Each item has an id (`key`, default `id`: a folder name or a relative path), a `title` and a `description` (the names of those two keys can be changed the same way, default `title` / `description`) and a list of subfolders (`children`, default `children`). `base`: the folder the ids are inside (default the opened folder). At most 5000 folders; a title is cut at 200 characters, a description at 500.
+- **`dates`**: `reviewed` is the front matter key of the review date (default none; `last_reviewed` when intervals are given). It comes first among the dates of the overview, the property index and the front matter card. `interval_months`: one number of months for every page, or a map from the value of the `interval_by` key (default `type`) to months (`never` = no review needed). A review date is then coloured by the share of its interval gone: under 25% green, under 50% yellow, under 100% orange, then red. Every other date keeps the fixed ages (7 days, 30 days, 6 months).
+- **`status`**: `key` is the front matter key of the status (default `status`): the pill of the card, the retired notice, the overview and "Hide retired pages" read it. `wip`, `review`, `approved`, `retired`: lists of the project's own values for those colour groups (checked before the built-in values, which still apply).
+- **`edit_url`**: an `http(s)` address of the page to edit a file online. `{path}` is the path under `docs_dir` of `mkdocs.yml` (the whole path when there is no `mkdocs.yml`; a page outside `docs_dir` then has no link), `{file}` the path from the opened folder; with neither, the path under `docs_dir` is added at the end. Without `edit_url`, `edit_uri` of `mkdocs.yml` is used (absolute, or relative to `repo_url`). The link shows as "Edit online" in the More menu and as a `Ctrl+K` command, only for a Markdown page that has an address; it opens a new browser tab.
+- **`properties.columns`**: the columns the property index shows first, in that order (only the keys the pages have; the others stay in the Columns menu).
+
+Without the file the general rules apply:
+
+- A folder shows the title of its `index.md` (else `README.md`), from the front matter `title` or its first level-1 heading. This is used in the folder overview, its path and the automatic site menu. A path line such as `[Home](../index.md) > AI` under the heading is not taken as the description.
+- Dates are coloured by age.
+- The built-in status groups and default columns apply.
+- The edit link comes from `mkdocs.yml`.
+
+A value that cannot be used (a wrong type, an address that is not `http(s)`, a path out of the folder, unreadable YAML) is left out and the rest of the file applies. One notice per version of the file names the keys. The file and its registry are read when the folder opens and again when they change. The front matter card also shows the date of the file ("Last modified") next to the dates the page writes.
+
+**Project settings switch.** When the open folder has a `viewer.yml`, the More menu shows "Project settings" (a check button, on by default) and `Ctrl+K` lists "Turn project settings off / on". Off, the folder is shown as if it had no `viewer.yml`: no registry titles (the titles of the `index.md` pages still apply), dates by the fixed ages, the built-in status key and groups, the edit link of `mkdocs.yml` or none, the default property columns, and no notice about values not used. The file is still read, so turning it on again is instant. The choice is kept per workspace in this browser only (not in `data.json`, not in the workspace export); a corner notice says the new state.
+
+### Notes as JSON (for scripts)
+
+The saved bookmarks, notes and checkboxes of the open folder as one JSON file, for a script (a list of the pages with notes, the notes lost after an edit, ...). Two ways: the consolidated export dialog (workspace menu "Export notes...": choose **Format: JSON**, the same "Include" choices apply) and the quick open command `>` "Export notes (JSON)" (all three kinds; listed only when something is saved). The file is `<workspace-or-folder>-notes.json`: UTF-8, 2 spaces, one newline at the end. It is not read back by the app (use the workspace export for a backup).
+
+```json
+{
+  "format": "markdown-towel-notes",
+  "version": 2,
+  "app_version": "0.29.2",
+  "exported_at": "2026-12-20T10:15:30.123Z",
+  "workspace": { "id": "ws_docs_1a2b3c", "name": "Docs", "folder": "docs" },
+  "notes": [
+    { "id": "5f0c...", "file": "guide/setup.md", "heading": null, "selected_text": "run the installer", "comment": "check the path",
+      "color": "yellow", "color_name": "Traffic Yellow (RAL 1023)", "type": "text-selection",
+      "created_at": "2026-12-01T09:00:00.000Z", "updated_at": "2026-12-02T09:00:00.000Z", "state": "active" }
+  ],
+  "bookmarks": [
+    { "id": "a1b2...", "file": "guide/setup.md", "type": "heading", "heading": "Install", "anchor_id": "install", "text": "Install",
+      "note": "", "color": "amber", "color_name": "amber", "created_at": "2026-12-01T09:00:00.000Z", "updated_at": "2026-12-01T09:00:00.000Z", "state": "lost" }
+  ],
+  "checkboxes": [
+    { "id": "9d8e...", "file": "guide/todo.md", "kind": "task", "heading": "Before release", "text": "Run the tests", "checked": true, "state": "active" }
+  ]
+}
+```
+
+The names are English and never translated. `version` is 2; it changes only when a field is removed or changes meaning, or the format is renamed (a new field does not change it: ignore the ones you do not know). Up to 0.34 the format was named `markdown-viewer-notes` with `version` 1 and the same fields.
+
+- Top level: `format` (always `markdown-towel-notes`), `version`, `app_version` (`APP_CONFIG.VERSION` of the app that wrote the file), `exported_at` (ISO 8601, UTC), `workspace` with `id` (the workspace id of the app), `name` (display name) and `folder` (name of the opened folder); each is `null` when it does not exist (a page opened without a workspace has no `id`).
+- `notes`, `bookmarks`, `checkboxes` are arrays. A kind the dialog excluded is **absent** (no key); a kind that was included and has no item is `[]`. The array order is stable for diffs: `file` (compared by code unit, upper case before lower case), then the position in the file (notes), the creation time (bookmarks), the table, row and cell (checkboxes), then `id`. Image notes come before the text notes of the same file.
+- `file` is the path relative to the opened folder, as the app stores it (`/` separators). `id` is a string.
+- `state`: `"active"`, or `"lost"` when the heading, text or checkbox is no longer in the file (the lost ones are exported too, unlike the counts of the app). An image note is never lost.
+- Notes: `selected_text` and `comment` as saved, `color` (id) and `color_name` (name of the colour, the id when it has none), `type` (`"text-selection"` or `"image"`), `created_at` and `updated_at` (ISO 8601, `null` if the item was saved without them). `heading` is always `null` in version 1: a note does not store the section it is in, and the export does not read the files to find it.
+- Bookmarks: `type` (`"heading"` or `"selection"`), `heading` (the text of the heading for a heading bookmark, else `null`), `anchor_id`, `text` (the bookmarked text); `heading` and `text` are the text **as saved**: at most 100 characters, and a bookmark saved by an older version may end with an attribute list such as `{#id}` (the export does not strip it), `note` (the comment of the bookmark), `color`, `color_name`, `created_at`, `updated_at`.
+- Checkboxes: `kind` (`"task"` for a `- [ ]` item, `"table"` for a checkbox in a table cell), `heading` (the section title saved with it, or `null`), `text` (the text of the item), `checked`. No timestamps.
+- Not exported on purpose: the text hashes, the offsets in the file and the surrounding text the app uses to find a note again.
+
+### One file to give to other people
+
+Each release has `markdown-towel-<version>.html` (about 5.8 MB, everything inside) and
+`markdown-towel-<version>-no-mermaid.html` (about 3.6 MB, diagrams shown as their source text). Libraries, fonts and
+their licenses are inside: the file works alone, opened from disk or from any web server.
+
+There is no need for a copy in each repository: one copy of the app opens any folder, and only `.mdviewer/` (your notes) is written there.
+
+## Browser Compatibility
+
+| Browser | Support |
+|---|---|
+| Chrome 86+ | Supported |
+| Edge 86+ | Supported |
+| Firefox, Safari | Not supported: they cannot open a folder (no `showDirectoryPicker`) |
+
+Change detection by `FileSystemObserver` needs Chrome 129+; older versions poll.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+Licensed under the [Against All Odds License (AAOL)](LICENSE), a permissive, MIT-style license (<https://github.com/doitwrong/AAOL>).  
+If anything can go wrong, it will. Simply: Don't Panic.
+
+The libraries inside the app keep their own licenses (`licenses/`).
