@@ -1,0 +1,6 @@
+# notes and settings the viewer writes in an opened folder
+.mdviewer/
+# system files
+.DS_Store
+Thumbs.db
+desktop.ini
